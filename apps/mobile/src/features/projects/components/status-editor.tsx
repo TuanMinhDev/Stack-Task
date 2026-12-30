@@ -21,7 +21,7 @@ import { type StatusDraft, useProjectActions } from '../hooks/use-projects';
 import { showAlert } from '@/lib/alert';
 
 const ROW_HEIGHT = 56;
-const NEW_STATUS: StatusDraft = { name: '', color: '#0E9AA7', category: 'IN_PROGRESS' };
+const NEW_STATUS: StatusDraft = { name: '', color: '#0C9488', category: 'IN_PROGRESS' };
 
 interface Editing {
   index: number | null;

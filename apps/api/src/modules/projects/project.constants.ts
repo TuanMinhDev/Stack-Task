@@ -8,14 +8,14 @@ interface StatusDraft {
 
 export const REVIEW_STATUS: StatusDraft = {
   name: 'Chờ duyệt',
-  color: '#8B5CF6',
+  color: '#7C5CF0',
   category: 'REVIEW',
 };
 
 export const DEFAULT_STATUSES: StatusDraft[] = [
-  { name: 'Cần làm', color: '#7C7F98', category: 'TODO' },
-  { name: 'Đang làm', color: '#2F80ED', category: 'IN_PROGRESS' },
-  { name: 'Xong', color: '#1F9D6B', category: 'DONE' },
+  { name: 'Cần làm', color: '#74809A', category: 'TODO' },
+  { name: 'Đang làm', color: '#0284C7', category: 'IN_PROGRESS' },
+  { name: 'Xong', color: '#1E9460', category: 'DONE' },
 ];
 
 export function statusesFor(requiresReview: boolean): StatusDraft[] {

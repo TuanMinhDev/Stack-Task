@@ -79,7 +79,7 @@ export default function NewProjectScreen() {
                 <ProjectIcon
                   size={34}
                   icon={item?.content.icon ?? 'layers'}
-                  color={item?.content.color ?? '#7C7F98'}
+                  color={item?.content.color ?? '#74809A'}
                 />
                 <Text variant="label" numberOfLines={2}>
                   {item?.name ?? 'Dự án trống'}
@@ -114,5 +114,5 @@ export default function NewProjectScreen() {
 const styles = StyleSheet.create({
   templates: { gap: 10 },
   template: { width: 138, minHeight: 138, gap: 6, padding: 13, borderWidth: 2 },
-  selected: { borderColor: '#6B68D8' },
+  selected: { borderColor: '#2563EB' },
 });

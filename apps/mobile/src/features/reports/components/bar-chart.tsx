@@ -7,7 +7,7 @@ import type { Bucket } from '../buckets';
 
 const HEIGHT = 132;
 const TOP = 6;
-const SERIES = { light: ['#4B48B5', '#0E9AA7'], dark: ['#7D79F0', '#169AA8'] };
+const SERIES = { light: ['#2563EB', '#0E9F8E'], dark: ['#5B8DEF', '#1FA08F'] };
 
 function barPath(x: number, width: number, height: number): string {
   const corner = Math.min(4, width / 2, height);

@@ -14,7 +14,7 @@
     "android": {
       "package": "app.stacktask.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#2B2968",
+        "backgroundColor": "#2563EB",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -29,7 +29,8 @@
         {
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
-          "backgroundColor": "#2B2968"
+          "backgroundColor": "#DCE9FF",
+          "dark": { "image": "./assets/splash-icon.png", "backgroundColor": "#1D3463" }
         }
       ],
       [

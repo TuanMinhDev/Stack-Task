@@ -48,7 +48,7 @@ export function TaskProperties({ task, canEdit }: TaskPropertiesProps) {
           'Trạng thái',
           'ellipse-outline',
           <View style={styles.value}>
-            <LabelDot color={status?.color ?? '#7C7F98'} />
+            <LabelDot color={status?.color ?? '#74809A'} />
             <Text variant="strong">{status?.name ?? ''}</Text>
           </View>,
         )}

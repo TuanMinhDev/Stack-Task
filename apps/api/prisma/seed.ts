@@ -72,7 +72,7 @@ async function main() {
   }
   const userIds = users.map(({ id }) => id);
   const owner = userIds[0]!;
-  const workspace = await createWorkspace(owner, { name: 'Đội Marketing', color: '#E4572E' });
+  const workspace = await createWorkspace(owner, { name: 'Đội Marketing', color: '#E2552C' });
   for (const id of userIds.slice(1)) await joinByCode(id, workspace.inviteCode!);
   const labelIds = new Map<string, string>();
   for (const label of LABELS) {
@@ -83,7 +83,7 @@ async function main() {
     workspaceId: workspace.id,
     name: 'Chiến dịch Tết 2027',
     description: 'Gian hàng, nội dung và khách mời cho mùa Tết',
-    color: '#E4572E',
+    color: '#E2552C',
     icon: 'rocket',
     requiresReview: true,
   });

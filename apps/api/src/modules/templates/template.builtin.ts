@@ -36,7 +36,7 @@ export const BUILTIN_TEMPLATES: Template[] = [
     'launch',
     'Ra mắt sản phẩm',
     'Từ chốt thông điệp đến ngày ra mắt, trong 4 tuần',
-    { color: '#E4572E', icon: 'rocket' },
+    { color: '#E2552C', icon: 'rocket' },
     [
       ['Chốt thông điệp và khách hàng mục tiêu', 3, 120, 'HIGH'],
       ['Viết nội dung trang giới thiệu', 7, 180],
@@ -52,7 +52,7 @@ export const BUILTIN_TEMPLATES: Template[] = [
     'event',
     'Tổ chức sự kiện',
     'Địa điểm, khách mời, hậu cần và tổng kết',
-    { color: '#8B5CF6', icon: 'calendar' },
+    { color: '#7C5CF0', icon: 'calendar' },
     [
       ['Chốt ngày, địa điểm và ngân sách', 2, 120, 'HIGH'],
       ['Lập danh sách khách mời', 5, 60],
@@ -67,7 +67,7 @@ export const BUILTIN_TEMPLATES: Template[] = [
     'software',
     'Phát triển phần mềm',
     'Một vòng phát triển 2 tuần',
-    { color: '#2F80ED', icon: 'code' },
+    { color: '#0284C7', icon: 'code' },
     [
       ['Chốt phạm vi vòng này', 1, 60, 'HIGH'],
       ['Thiết kế giao diện', 3, 240],
@@ -82,7 +82,7 @@ export const BUILTIN_TEMPLATES: Template[] = [
     'study',
     'Ôn thi',
     'Chia nhỏ việc ôn tập trong 3 tuần',
-    { color: '#1F9D6B', icon: 'book' },
+    { color: '#1E9460', icon: 'book' },
     [
       ['Liệt kê chủ đề cần ôn', 1, 45, 'HIGH'],
       ['Ôn lý thuyết phần 1', 5, 240],

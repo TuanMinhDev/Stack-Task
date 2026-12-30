@@ -18,7 +18,7 @@ export function StackMark({ size = 72 }: { size?: number }) {
         style={[
           styles.card,
           card,
-          { top: size * 0.15, backgroundColor: '#8D8AE8', transform: [{ scale: 0.88 }] },
+          { top: size * 0.15, backgroundColor: colors.heroMark, transform: [{ scale: 0.88 }] },
         ]}
       />
       <View style={[styles.card, card, { top: size * 0.34, backgroundColor: colors.accent }]}>

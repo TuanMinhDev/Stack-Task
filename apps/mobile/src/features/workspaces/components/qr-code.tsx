@@ -23,7 +23,7 @@ export function QrCode({ value, size = 196 }: { value: string; size?: number }) 
     <View accessible accessibilityRole="image" accessibilityLabel="Mã QR vào nhóm">
       <Svg width={size} height={size} viewBox={`0 0 ${count} ${count}`}>
         <Path d={`M0 0h${count}v${count}h-${count}z`} fill="#FFFFFF" />
-        <Path d={path} fill="#1C1B3A" />
+        <Path d={path} fill="#14213D" />
       </Svg>
     </View>
   );

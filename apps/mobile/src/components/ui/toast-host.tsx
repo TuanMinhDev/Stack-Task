@@ -31,7 +31,7 @@ export function ToastHost() {
         { bottom: insets.bottom + TAB_BAR_SPACE },
       ]}
     >
-      <Text variant="label" style={styles.message}>
+      <Text variant="label" color="onToast" style={styles.message}>
         {message}
       </Text>
       {action && (
@@ -43,7 +43,7 @@ export function ToastHost() {
             action.onPress();
           }}
         >
-          <Text variant="label" color="accent">
+          <Text variant="label" color="toastAction">
             {action.label}
           </Text>
         </Pressable>
@@ -66,8 +66,8 @@ const useStyles = createStyles((colors) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    backgroundColor: colors.hero,
+    backgroundColor: colors.toast,
   },
   error: { backgroundColor: '#8E1E33' },
-  message: { flex: 1, color: '#FFFFFF' },
+  message: { flex: 1 },
 }));

@@ -11,7 +11,7 @@ export function createInviteCode(): string {
 export function buildPersonalWorkspace(userId: string): Prisma.WorkspaceCreateInput {
   return {
     name: 'Cá nhân',
-    color: '#3B3A8F',
+    color: '#2563EB',
     isPersonal: true,
     inviteCode: createInviteCode(),
     members: { create: { userId, role: 'OWNER' } },
@@ -19,7 +19,7 @@ export function buildPersonalWorkspace(userId: string): Prisma.WorkspaceCreateIn
       create: {
         name: 'Việc của tôi',
         description: '',
-        color: '#3B3A8F',
+        color: '#2563EB',
         icon: 'inbox',
         statuses: { create: DEFAULT_STATUSES.map((status, position) => ({ ...status, position })) },
       },

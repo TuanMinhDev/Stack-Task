@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
   columns: { gap: GAP, padding: GAP },
   overlay: {
     position: 'absolute',
-    shadowColor: '#14133A',
+    shadowColor: '#14213D',
     shadowOpacity: 0.25,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 8 },

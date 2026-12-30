@@ -9,7 +9,7 @@ export const createProjectSchema = z.object({
   workspaceId: idField,
   name: requiredText('Tên dự án', 120),
   description: description.default(''),
-  color: colorField.default('#3B3A8F'),
+  color: colorField.default('#2563EB'),
   icon: icon.default('layers'),
   requiresReview: z.boolean().default(false),
 });

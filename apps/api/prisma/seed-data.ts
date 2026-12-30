@@ -21,10 +21,10 @@ export const PEOPLE = [
 ];
 
 export const LABELS = [
-  { name: 'Thiết kế', color: '#8B5CF6' },
-  { name: 'Nội dung', color: '#E4572E' },
-  { name: 'Kỹ thuật', color: '#2F80ED' },
-  { name: 'Khách hàng', color: '#1F9D6B' },
+  { name: 'Thiết kế', color: '#7C5CF0' },
+  { name: 'Nội dung', color: '#E2552C' },
+  { name: 'Kỹ thuật', color: '#0284C7' },
+  { name: 'Khách hàng', color: '#1E9460' },
 ];
 
 export const TEAM_TASKS: TaskSeed[] = [

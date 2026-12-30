@@ -3,7 +3,7 @@ import { colorField, idField, requiredText } from '../../lib/fields';
 
 export const createWorkspaceSchema = z.object({
   name: requiredText('Tên nhóm', 100),
-  color: colorField.default('#3B3A8F'),
+  color: colorField.default('#2563EB'),
 });
 export const updateWorkspaceSchema = z.object({
   name: requiredText('Tên nhóm', 100).optional(),
