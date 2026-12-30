@@ -1,0 +1,83 @@
+enum TimeEntryKind {
+  FOCUS
+  MANUAL
+}
+
+model TimeEntry {
+  id        String        @id @default(uuid()) @db.Char(36)
+  userId    String        @map("user_id") @db.Char(36)
+  taskId    String        @map("task_id") @db.Char(36)
+  kind      TimeEntryKind
+  startedAt DateTime      @map("started_at")
+  seconds   Int
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+  @@index([taskId])
+  @@map("time_entries")
+}
+
+model StackItem {
+  userId   String   @map("user_id") @db.Char(36)
+  taskId   String   @map("task_id") @db.Char(36)
+  position Int
+  addedAt  DateTime @default(now()) @map("added_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@id([userId, taskId])
+  @@index([userId, position])
+  @@map("stack_items")
+}
+
+model DayPlan {
+  userId         String    @map("user_id") @db.Char(36)
+  date           String    @db.Char(10)
+  plannedMinutes Int       @default(0) @map("planned_minutes")
+  plannedCount   Int       @default(0) @map("planned_count")
+  plannedAt      DateTime? @map("planned_at")
+  reviewedAt     DateTime? @map("reviewed_at")
+  reflection     String    @default("") @db.VarChar(1000)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, date])
+  @@map("day_plans")
+}
+
+model Notification {
+  id          String    @id @default(uuid()) @db.Char(36)
+  userId      String    @map("user_id") @db.Char(36)
+  actorId     String?   @map("actor_id") @db.Char(36)
+  type        String    @db.VarChar(30)
+  taskId      String?   @map("task_id") @db.Char(36)
+  workspaceId String?   @map("workspace_id") @db.Char(36)
+  detail      String?   @db.VarChar(500)
+  readAt      DateTime? @map("read_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user      User       @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor     User?      @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  task      Task?      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model UndoBatch {
+  id        String   @id @default(uuid()) @db.Char(36)
+  userId    String   @map("user_id") @db.Char(36)
+  snapshot  Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@map("undo_batches")
+}

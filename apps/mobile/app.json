@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "StackTask",
+    "slug": "stack-task",
+    "scheme": "stacktask",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.stacktask.mobile"
+    },
+    "android": {
+      "package": "app.stacktask.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#2B2968",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      ["expo-router", { "sitemap": false }],
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#2B2968"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "StackTask cần quyền xem ảnh để bạn chọn ảnh đại diện và tệp đính kèm."
+        }
+      ],
+      "expo-notifications",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "StackTask cần máy ảnh để quét mã QR vào nhóm.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "name": "StackTask",
+      "shortName": "StackTask",
+      "lang": "vi",
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

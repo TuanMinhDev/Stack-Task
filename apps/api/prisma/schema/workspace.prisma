@@ -1,0 +1,127 @@
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+enum StatusCategory {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  DONE
+}
+
+enum TemplateKind {
+  PROJECT
+  TASK
+}
+
+model Workspace {
+  id         String   @id @default(uuid()) @db.Char(36)
+  name       String   @db.VarChar(100)
+  color      String   @db.Char(7)
+  isPersonal Boolean  @default(false) @map("is_personal")
+  inviteCode String   @unique @map("invite_code") @db.VarChar(12)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  members       WorkspaceMember[]
+  projects      Project[]
+  labels        Label[]
+  templates     Template[]
+  savedFilters  SavedFilter[]
+  notifications Notification[]
+
+  @@map("workspaces")
+}
+
+model WorkspaceMember {
+  workspaceId String   @map("workspace_id") @db.Char(36)
+  userId      String   @map("user_id") @db.Char(36)
+  role        Role
+  joinedAt    DateTime @default(now()) @map("joined_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, userId])
+  @@index([userId])
+  @@map("workspace_members")
+}
+
+model Project {
+  id             String    @id @default(uuid()) @db.Char(36)
+  workspaceId    String    @map("workspace_id") @db.Char(36)
+  name           String    @db.VarChar(120)
+  description    String    @db.Text
+  color          String    @db.Char(7)
+  icon           String    @db.VarChar(40)
+  requiresReview Boolean   @default(false) @map("requires_review")
+  archivedAt     DateTime? @map("archived_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  statuses  ProjectStatus[]
+  tasks     Task[]
+
+  @@index([workspaceId])
+  @@map("projects")
+}
+
+model ProjectStatus {
+  id        String         @id @default(uuid()) @db.Char(36)
+  projectId String         @map("project_id") @db.Char(36)
+  name      String         @db.VarChar(60)
+  color     String         @db.Char(7)
+  category  StatusCategory
+  position  Int
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks   Task[]
+
+  @@index([projectId, position])
+  @@map("project_statuses")
+}
+
+model Label {
+  id          String @id @default(uuid()) @db.Char(36)
+  workspaceId String @map("workspace_id") @db.Char(36)
+  name        String @db.VarChar(50)
+  color       String @db.Char(7)
+
+  workspace Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tasks     TaskLabel[]
+
+  @@unique([workspaceId, name])
+  @@map("labels")
+}
+
+model Template {
+  id          String       @id @default(uuid()) @db.Char(36)
+  workspaceId String       @map("workspace_id") @db.Char(36)
+  kind        TemplateKind
+  name        String       @db.VarChar(120)
+  description String       @db.VarChar(500)
+  content     Json
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, kind])
+  @@map("templates")
+}
+
+model SavedFilter {
+  id          String   @id @default(uuid()) @db.Char(36)
+  workspaceId String   @map("workspace_id") @db.Char(36)
+  userId      String   @map("user_id") @db.Char(36)
+  name        String   @db.VarChar(80)
+  criteria    Json
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, workspaceId])
+  @@map("saved_filters")
+}

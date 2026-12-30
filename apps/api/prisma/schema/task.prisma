@@ -1,0 +1,158 @@
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum ReviewState {
+  NONE
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Task {
+  id                 String      @id @default(uuid()) @db.Char(36)
+  projectId          String      @map("project_id") @db.Char(36)
+  statusId           String      @map("status_id") @db.Char(36)
+  title              String      @db.VarChar(255)
+  description        String      @db.Text
+  priority           Priority    @default(NORMAL)
+  dueDate            String?     @map("due_date") @db.Char(10)
+  dueTime            String?     @map("due_time") @db.Char(5)
+  estimateMinutes    Int?        @map("estimate_minutes")
+  position           Float
+  assigneeId         String?     @map("assignee_id") @db.Char(36)
+  createdById        String      @map("created_by_id") @db.Char(36)
+  completedAt        DateTime?   @map("completed_at")
+  completedById      String?     @map("completed_by_id") @db.Char(36)
+  completedOnTime    Boolean?    @map("completed_on_time")
+  reviewState        ReviewState @default(NONE) @map("review_state")
+  reviewNote         String?     @map("review_note") @db.VarChar(500)
+  recurrence         Json?
+  recurrenceSourceId String?     @map("recurrence_source_id") @db.Char(36)
+  version            Int         @default(1)
+  deletedAt          DateTime?   @map("deleted_at")
+  dueSoonNotified    String?     @map("due_soon_notified") @db.Char(10)
+  overdueNotified    String?     @map("overdue_notified") @db.Char(10)
+  createdAt          DateTime    @default(now()) @map("created_at")
+  updatedAt          DateTime    @updatedAt @map("updated_at")
+
+  project       Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  status        ProjectStatus    @relation(fields: [statusId], references: [id])
+  assignee      User?            @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  createdBy     User             @relation("TaskCreator", fields: [createdById], references: [id])
+  labels        TaskLabel[]
+  subtasks      Subtask[]
+  blockedBy     TaskDependency[] @relation("BlockedTask")
+  blocks        TaskDependency[] @relation("BlockingTask")
+  comments      Comment[]
+  attachments   Attachment[]
+  activities    Activity[]
+  timeEntries   TimeEntry[]
+  stackItems    StackItem[]
+  notifications Notification[]
+
+  @@index([projectId, deletedAt])
+  @@index([assigneeId, completedAt])
+  @@index([completedById, completedAt])
+  @@index([dueDate])
+  @@index([deletedAt])
+  @@index([recurrenceSourceId])
+  @@map("tasks")
+}
+
+model TaskLabel {
+  taskId  String @map("task_id") @db.Char(36)
+  labelId String @map("label_id") @db.Char(36)
+
+  task  Task  @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  label Label @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, labelId])
+  @@map("task_labels")
+}
+
+model Subtask {
+  id       String  @id @default(uuid()) @db.Char(36)
+  taskId   String  @map("task_id") @db.Char(36)
+  title    String  @db.VarChar(255)
+  isDone   Boolean @default(false) @map("is_done")
+  position Int
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId, position])
+  @@map("subtasks")
+}
+
+model TaskDependency {
+  taskId      String @map("task_id") @db.Char(36)
+  blockedById String @map("blocked_by_id") @db.Char(36)
+
+  task    Task @relation("BlockedTask", fields: [taskId], references: [id], onDelete: Cascade)
+  blocker Task @relation("BlockingTask", fields: [blockedById], references: [id], onDelete: Cascade)
+
+  @@id([taskId, blockedById])
+  @@map("task_dependencies")
+}
+
+model Comment {
+  id        String    @id @default(uuid()) @db.Char(36)
+  taskId    String    @map("task_id") @db.Char(36)
+  authorId  String    @map("author_id") @db.Char(36)
+  body      String    @db.Text
+  createdAt DateTime  @default(now()) @map("created_at")
+  editedAt  DateTime? @map("edited_at")
+
+  task     Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  author   User             @relation(fields: [authorId], references: [id])
+  mentions CommentMention[]
+
+  @@index([taskId, createdAt])
+  @@map("comments")
+}
+
+model CommentMention {
+  commentId String @map("comment_id") @db.Char(36)
+  userId    String @map("user_id") @db.Char(36)
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([commentId, userId])
+  @@map("comment_mentions")
+}
+
+model Attachment {
+  id         String   @id @default(uuid()) @db.Char(36)
+  taskId     String   @map("task_id") @db.Char(36)
+  uploaderId String   @map("uploader_id") @db.Char(36)
+  fileName   String   @map("file_name") @db.VarChar(255)
+  mimeType   String   @map("mime_type") @db.VarChar(120)
+  size       Int
+  storageKey String   @map("storage_key") @db.VarChar(100)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  task     Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  uploader User @relation(fields: [uploaderId], references: [id])
+
+  @@index([taskId])
+  @@map("attachments")
+}
+
+model Activity {
+  id        String   @id @default(uuid()) @db.Char(36)
+  taskId    String   @map("task_id") @db.Char(36)
+  actorId   String   @map("actor_id") @db.Char(36)
+  type      String   @db.VarChar(30)
+  data      Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  task  Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  actor User @relation(fields: [actorId], references: [id])
+
+  @@index([taskId, createdAt])
+  @@map("activities")
+}

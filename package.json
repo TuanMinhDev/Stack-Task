@@ -1,0 +1,32 @@
+{
+  "name": "stack-task",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run db:generate -w @stack-task/api",
+    "db:up": "docker-compose up -d --wait",
+    "db:migrate": "npm run db:migrate -w @stack-task/api",
+    "db:seed": "npm run db:seed -w @stack-task/api",
+    "api": "npm run dev -w @stack-task/api",
+    "mobile": "npm run start -w @stack-task/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint apps packages",
+    "format": "prettier --write .",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build:web -w @stack-task/mobile && npm run build -w @stack-task/api",
+    "start": "npm run start -w @stack-task/api"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}
